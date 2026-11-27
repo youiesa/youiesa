@@ -14,9 +14,9 @@
 /* Layout: one 1120px column, full-width bands, each band carries its own gutter.
    Look: warehouse paperwork. Cool paper, ink, one hi-vis amber used sparingly. */
 :root{
-  --paper:#EDEFEC; --sheet:#F7F8F6; --ink:#13171C; --ink-2:#3C4550; --muted:#66707A;
+  --paper:#EDEFEC; --sheet:#F7F8F6; --ink:#13171C; --ink-2:#3C4550; --muted:#606A74;
   --rule:#CBD1CD; --hivis:#F2B300; --on-hivis:#1A1400;
-  --ok:#1E7A5A; --warn:#A86A00; --bad:#B3361F; --mark:#FFE58A;
+  --ok:#1E7A5A; --warn:#936000; --bad:#B3361F; --mark:#FFE58A;
   --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
   --f-body:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -162,6 +162,14 @@ footer nav{display:flex;gap:8px 20px;flex-wrap:wrap}
 .textlink{font-weight:600}
 code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px solid var(--rule);padding:0 4px}
 .nav{gap:6px 18px}
+
+/* Impeccable pass, Nov 2026 */
+h1{font-size:clamp(34px,5vw,58px)}
+p,li,summary{text-wrap:pretty}
+.prose{max-width:62ch}
+input::placeholder{color:var(--muted);opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero h1 em{background:none;text-decoration:underline;text-decoration-color:var(--hivis);text-decoration-thickness:.12em;text-underline-offset:.14em;text-decoration-skip-ink:none}}
+:root[data-theme="dark"] .hero h1 em{background:none;text-decoration:underline;text-decoration-color:var(--hivis);text-decoration-thickness:.12em;text-underline-offset:.14em;text-decoration-skip-ink:none}
 </style>
 </head>
 <body>
@@ -169,7 +177,7 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 <main>
 <section class="hero"><div class="wrap">
  <div class="copy">
-  <span class="label">Cold email · For property agents, fit-out contractors and 3PLs</span>
+  
   <h1>The email that brought you here is <em>the service.</em></h1>
   <p class="lede">You looked me up because one email was about your business, not mine. I write those to your prospects: each one built on a real, checkable fact about the company receiving it.</p>
   <div class="lanes">
@@ -192,7 +200,7 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 </div></section>
 <section class="band sheet"><div class="wrap stack" style="gap:36px">
  <div class="split">
-  <div class="stack" style="gap:14px"><span class="label">Why these emails get answered</span><h2>The prospect already has a decision to make.</h2></div>
+  <h2>The prospect already has a decision to make.</h2>
   <p class="lede">A cold email about your services gets ignored. One that names the date their lease ends, or the complaint in last month's reviews, gets read, because the problem is already on their desk. I watch four kinds of event and write from them.</p>
  </div>
  <div class="signals">
@@ -204,7 +212,7 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 </div></section>
 
 <section class="band"><div class="wrap stack" style="gap:36px">
- <div class="stack" style="gap:14px"><span class="label">Who it's for</span><h2>Three markets. One method.</h2></div>
+ <h2>Three markets. One method.</h2>
  <div class="offers three">
   <article class="offer">
    <span class="label">Commercial property agents</span>
@@ -229,7 +237,7 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 </div></section>
 
 <section class="band sheet"><div class="wrap stack" style="gap:40px">
- <div class="stack" style="gap:14px"><span class="label">Results</span><h2>Numbers from work I've done.</h2></div>
+ <h2>Numbers from work I've done.</h2>
  <div class="proof">
   <div class="stat"><span class="n">2×</span><p>leads and meetings in the first month of outbound for an industrial real estate consultancy.</p></div>
   <div class="stat"><span class="n">6%</span><p>reply rate on that campaign, sending about 1,000 emails a day from 72 inboxes, with a 0.4% bounce rate.</p></div>
@@ -238,7 +246,6 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 </div></section>
 
 <section class="band cta"><div class="wrap">
-<span class="label" style="color:var(--hivis)">Next step</span>
 <h2>Twenty minutes. I bring the research.</h2>
 <p class="lede">Before the call I look up your market: the lease events and other signals near you, and how your own email is set up. The conversation starts with that.</p>
 <div class="btns"><a class="btn primary" href="/contact">Book a call</a><a class="btn" href="/dns-checker">Check your email setup</a></div>

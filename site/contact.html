@@ -14,9 +14,9 @@
 /* Layout: one 1120px column, full-width bands, each band carries its own gutter.
    Look: warehouse paperwork. Cool paper, ink, one hi-vis amber used sparingly. */
 :root{
-  --paper:#EDEFEC; --sheet:#F7F8F6; --ink:#13171C; --ink-2:#3C4550; --muted:#66707A;
+  --paper:#EDEFEC; --sheet:#F7F8F6; --ink:#13171C; --ink-2:#3C4550; --muted:#606A74;
   --rule:#CBD1CD; --hivis:#F2B300; --on-hivis:#1A1400;
-  --ok:#1E7A5A; --warn:#A86A00; --bad:#B3361F; --mark:#FFE58A;
+  --ok:#1E7A5A; --warn:#936000; --bad:#B3361F; --mark:#FFE58A;
   --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
   --f-body:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -162,6 +162,14 @@ footer nav{display:flex;gap:8px 20px;flex-wrap:wrap}
 .textlink{font-weight:600}
 code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px solid var(--rule);padding:0 4px}
 .nav{gap:6px 18px}
+
+/* Impeccable pass, Nov 2026 */
+h1{font-size:clamp(34px,5vw,58px)}
+p,li,summary{text-wrap:pretty}
+.prose{max-width:62ch}
+input::placeholder{color:var(--muted);opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero h1 em{background:none;text-decoration:underline;text-decoration-color:var(--hivis);text-decoration-thickness:.12em;text-underline-offset:.14em;text-decoration-skip-ink:none}}
+:root[data-theme="dark"] .hero h1 em{background:none;text-decoration:underline;text-decoration-color:var(--hivis);text-decoration-thickness:.12em;text-underline-offset:.14em;text-decoration-skip-ink:none}
 </style>
 </head>
 <body>
@@ -169,7 +177,7 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 <main>
 <section class="hero"><div class="wrap">
  <div class="copy">
-  <span class="label">Contact</span>
+  
   <h1>Book a 20-minute call.</h1>
   <p class="lede">Tell me your company name and where you work. I'll look at the lease events and signals in your market, and your email setup, before we speak.</p>
   <div class="btns"><a class="btn primary" href="https://cal.com/yousif-sheikh-ali-ybuqsp/20min">Pick a time</a></div>
@@ -183,7 +191,7 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
  </aside>
 </div></section>
 <section class="band sheet"><div class="wrap split">
- <div class="stack" style="gap:14px"><span class="label">On the call</span><h2>What we'll cover.</h2></div>
+ <h2>What we'll cover.</h2>
  <div class="prose"><ul>
   <li>What you've tried for new business so far, and what happened</li>
   <li>What I found in your market before the call</li>

@@ -14,9 +14,9 @@
 /* Layout: one 1120px column, full-width bands, each band carries its own gutter.
    Look: warehouse paperwork. Cool paper, ink, one hi-vis amber used sparingly. */
 :root{
-  --paper:#EDEFEC; --sheet:#F7F8F6; --ink:#13171C; --ink-2:#3C4550; --muted:#66707A;
+  --paper:#EDEFEC; --sheet:#F7F8F6; --ink:#13171C; --ink-2:#3C4550; --muted:#606A74;
   --rule:#CBD1CD; --hivis:#F2B300; --on-hivis:#1A1400;
-  --ok:#1E7A5A; --warn:#A86A00; --bad:#B3361F; --mark:#FFE58A;
+  --ok:#1E7A5A; --warn:#936000; --bad:#B3361F; --mark:#FFE58A;
   --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
   --f-body:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -162,6 +162,14 @@ footer nav{display:flex;gap:8px 20px;flex-wrap:wrap}
 .textlink{font-weight:600}
 code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px solid var(--rule);padding:0 4px}
 .nav{gap:6px 18px}
+
+/* Impeccable pass, Nov 2026 */
+h1{font-size:clamp(34px,5vw,58px)}
+p,li,summary{text-wrap:pretty}
+.prose{max-width:62ch}
+input::placeholder{color:var(--muted);opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero h1 em{background:none;text-decoration:underline;text-decoration-color:var(--hivis);text-decoration-thickness:.12em;text-underline-offset:.14em;text-decoration-skip-ink:none}}
+:root[data-theme="dark"] .hero h1 em{background:none;text-decoration:underline;text-decoration-color:var(--hivis);text-decoration-thickness:.12em;text-underline-offset:.14em;text-decoration-skip-ink:none}
 </style>
 </head>
 <body>
@@ -169,7 +177,7 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 <main>
 <section class="hero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
  <div class="copy">
-  <span class="label">Operations automation · For e-commerce brands, 3PLs and property firms</span>
+  
   <h1>E-commerce and operations automation I ran in my own business <em>first.</em></h1>
   <p class="lede">I'm an operator. Every system here moved real orders and real leads for a business I ran or worked inside before I offered it to anyone. I build the same thing in yours: no retyping, no chasing, replies drafted before you open the inbox.</p>
   <div class="btns"><a class="btn primary" href="/contact">Book a call</a></div>
@@ -177,14 +185,14 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 </div></section>
 
 <section class="band sheet"><div class="wrap stack" style="gap:36px">
- <div class="stack" style="gap:14px"><span class="label">What I automate</span><h2>Built and run in a real business first.</h2></div>
+ <h2>Built and run in a real business first.</h2>
  <div class="signals">
-  <div class="signal"><span class="label">Orders</span><h3>Order routing</h3><p>New orders sorted by product, sent to the right production or fulfilment queue, with files and notes attached. No spreadsheet in the middle.</p></div>
-  <div class="signal"><span class="label">Shipping</span><h3>Courier selection</h3><p>Each order matched to a service by size, weight and destination, with exceptions flagged before they become late parcels.</p></div>
-  <div class="signal"><span class="label">Customer service</span><h3>AI reply drafts</h3><p>Incoming emails sorted by intent, with a draft reply written in your team's tone and order details already looked up. A person approves and sends.</p></div>
-  <div class="signal"><span class="label">Finance</span><h3>Daily profit view</h3><p>Sales in, ad spend and costs out, one number every morning. No waiting for month-end to find out a campaign lost money.</p></div>
-  <div class="signal"><span class="label">Sales</span><h3>CRM and follow-up</h3><p>Leads routed to the right person, followed up on a schedule, with pipeline stages fed back to your ad platforms so they learn which leads close.</p></div>
-  <div class="signal"><span class="label">Reviews</span><h3>Review monitoring</h3><p>New reviews read and tagged as they arrive. Problems with dispatch or quality reach the right person the same day.</p></div>
+  <div class="signal"><h3>Order routing</h3><p>New orders sorted by product, sent to the right production or fulfilment queue, with files and notes attached. No spreadsheet in the middle.</p></div>
+  <div class="signal"><h3>Courier selection</h3><p>Each order matched to a service by size, weight and destination, with exceptions flagged before they become late parcels.</p></div>
+  <div class="signal"><h3>AI reply drafts</h3><p>Incoming emails sorted by intent, with a draft reply written in your team's tone and order details already looked up. A person approves and sends.</p></div>
+  <div class="signal"><h3>Daily profit view</h3><p>Sales in, ad spend and costs out, one number every morning. No waiting for month-end to find out a campaign lost money.</p></div>
+  <div class="signal"><h3>CRM and follow-up</h3><p>Leads routed to the right person, followed up on a schedule, with pipeline stages fed back to your ad platforms so they learn which leads close.</p></div>
+  <div class="signal"><h3>Review monitoring</h3><p>New reviews read and tagged as they arrive. Problems with dispatch or quality reach the right person the same day.</p></div>
  </div>
 </div></section>
 
@@ -198,7 +206,7 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 </div></section>
 
 <section class="band sheet"><div class="wrap stack" style="gap:36px">
- <div class="stack" style="gap:14px"><span class="label">How a build runs</span><h2>Small first, then the rest.</h2></div>
+ <h2>Small first, then the rest.</h2>
  <ol class="steps">
   <li><h3>Map</h3><p>I sit with whoever does the work and write down every step, including the ones nobody mentions.</p></li>
   <li><h3>Pick one</h3><p>Start with the process that costs the most hours, so the first build pays for itself.</p></li>
@@ -208,12 +216,11 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 </div></section>
 
 <section class="band"><div class="wrap stack" style="gap:28px">
- <div class="stack" style="gap:14px"><span class="label">Questions</span><h2>Before you ask.</h2></div>
+ <h2>Before you ask.</h2>
  <div class="faq"><details><summary>Will AI send emails to our customers on its own?</summary><p>Only if you want it to. By default, AI drafts and a person approves. Full automation is switched on only for low-risk messages you've signed off.</p></details><details><summary>Do we need to change software?</summary><p>Usually not. I build around your current stack and only suggest a change when it saves more than it costs.</p></details><details><summary>What if something breaks?</summary><p>Every workflow logs what it did and alerts someone when it fails. On a maintenance plan, I fix it. Without one, the documentation shows your team where to look.</p></details><details><summary>Who is this for?</summary><p>E-commerce brands, 3PLs and property firms with a small team doing repetitive admin by hand. If one person spends hours a day copying data between systems, that is the work I remove.</p></details></div>
 </div></section>
 
 <section class="band cta"><div class="wrap">
-<span class="label" style="color:var(--hivis)">Next step</span>
 <h2>Twenty minutes. I bring the research.</h2>
 <p class="lede">Before the call I look up your market: the lease events and other signals near you, and how your own email is set up. The conversation starts with that.</p>
 <div class="btns"><a class="btn primary" href="/contact">Book a call</a><a class="btn" href="/dns-checker">Check your email setup</a></div>

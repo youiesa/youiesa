@@ -14,9 +14,9 @@
 /* Layout: one 1120px column, full-width bands, each band carries its own gutter.
    Look: warehouse paperwork. Cool paper, ink, one hi-vis amber used sparingly. */
 :root{
-  --paper:#EDEFEC; --sheet:#F7F8F6; --ink:#13171C; --ink-2:#3C4550; --muted:#66707A;
+  --paper:#EDEFEC; --sheet:#F7F8F6; --ink:#13171C; --ink-2:#3C4550; --muted:#606A74;
   --rule:#CBD1CD; --hivis:#F2B300; --on-hivis:#1A1400;
-  --ok:#1E7A5A; --warn:#A86A00; --bad:#B3361F; --mark:#FFE58A;
+  --ok:#1E7A5A; --warn:#936000; --bad:#B3361F; --mark:#FFE58A;
   --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
   --f-body:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -162,6 +162,14 @@ footer nav{display:flex;gap:8px 20px;flex-wrap:wrap}
 .textlink{font-weight:600}
 code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px solid var(--rule);padding:0 4px}
 .nav{gap:6px 18px}
+
+/* Impeccable pass, Nov 2026 */
+h1{font-size:clamp(34px,5vw,58px)}
+p,li,summary{text-wrap:pretty}
+.prose{max-width:62ch}
+input::placeholder{color:var(--muted);opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero h1 em{background:none;text-decoration:underline;text-decoration-color:var(--hivis);text-decoration-thickness:.12em;text-underline-offset:.14em;text-decoration-skip-ink:none}}
+:root[data-theme="dark"] .hero h1 em{background:none;text-decoration:underline;text-decoration-color:var(--hivis);text-decoration-thickness:.12em;text-underline-offset:.14em;text-decoration-skip-ink:none}
 </style>
 </head>
 <body>
@@ -169,9 +177,9 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 <main>
 <section class="hero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
  <div class="copy">
-  <span class="label">Free tool · No sign-up</span>
+  
   <h1>Free SPF, DKIM and DMARC checker: is your email landing in <em>spam?</em></h1>
-  <p class="lede">Enter your domain. The tool checks the public records that Gmail and Outlook use to decide whether to trust your email: SPF, DKIM, DMARC and MX.</p>
+  <p class="lede">Free, no sign-up. Enter your domain. The tool checks the public records that Gmail and Outlook use to decide whether to trust your email: SPF, DKIM, DMARC and MX.</p>
  </div>
 </div></section>
 <section class="band sheet" style="border-top:0;padding-top:0;background:var(--paper)"><div class="wrap">
@@ -187,7 +195,7 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 </div></section>
 
 <section class="band"><div class="wrap split">
- <div class="stack" style="gap:14px"><span class="label">What the checks mean</span><h2>Four records, in plain English.</h2></div>
+ <h2>Four records, in plain English.</h2>
  <div class="prose">
   <h3>SPF</h3><p>A list of the servers allowed to send email for your domain. Without it, anyone can claim to be you, so inboxes treat your mail with suspicion. You should have exactly one SPF record, and it should end in <code>-all</code> or <code>~all</code>.</p>
   <h3>DKIM</h3><p>A digital signature added to each email, proving it wasn't altered on the way. It lives under a "selector" name chosen by your email provider, so a quick check can only look at the common ones. A missing result here doesn't always mean DKIM is off.</p>
@@ -199,7 +207,6 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 </div></section>
 
 <section class="band cta"><div class="wrap">
-<span class="label" style="color:var(--hivis)">Next step</span>
 <h2>Twenty minutes. I bring the research.</h2>
 <p class="lede">Before the call I look up your market: the lease events and other signals near you, and how your own email is set up. The conversation starts with that.</p>
 <div class="btns"><a class="btn primary" href="/contact">Book a call</a><a class="btn" href="/dns-checker">Check your email setup</a></div>

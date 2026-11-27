@@ -14,9 +14,9 @@
 /* Layout: one 1120px column, full-width bands, each band carries its own gutter.
    Look: warehouse paperwork. Cool paper, ink, one hi-vis amber used sparingly. */
 :root{
-  --paper:#EDEFEC; --sheet:#F7F8F6; --ink:#13171C; --ink-2:#3C4550; --muted:#66707A;
+  --paper:#EDEFEC; --sheet:#F7F8F6; --ink:#13171C; --ink-2:#3C4550; --muted:#606A74;
   --rule:#CBD1CD; --hivis:#F2B300; --on-hivis:#1A1400;
-  --ok:#1E7A5A; --warn:#A86A00; --bad:#B3361F; --mark:#FFE58A;
+  --ok:#1E7A5A; --warn:#936000; --bad:#B3361F; --mark:#FFE58A;
   --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
   --f-body:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -162,6 +162,14 @@ footer nav{display:flex;gap:8px 20px;flex-wrap:wrap}
 .textlink{font-weight:600}
 code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px solid var(--rule);padding:0 4px}
 .nav{gap:6px 18px}
+
+/* Impeccable pass, Nov 2026 */
+h1{font-size:clamp(34px,5vw,58px)}
+p,li,summary{text-wrap:pretty}
+.prose{max-width:62ch}
+input::placeholder{color:var(--muted);opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero h1 em{background:none;text-decoration:underline;text-decoration-color:var(--hivis);text-decoration-thickness:.12em;text-underline-offset:.14em;text-decoration-skip-ink:none}}
+:root[data-theme="dark"] .hero h1 em{background:none;text-decoration:underline;text-decoration-color:var(--hivis);text-decoration-thickness:.12em;text-underline-offset:.14em;text-decoration-skip-ink:none}
 </style>
 </head>
 <body>
@@ -169,7 +177,7 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 <main>
 <section class="hero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
  <div class="copy">
-  <span class="label">Cold email · For 3PLs and fulfilment companies</span>
+  
   <h1>Cold email that wins 3PL clients you weren't <em>referred to.</em></h1>
   <p class="lede">I find e-commerce brands when they show they have outgrown their own fulfilment, write to them about their own situation, and put the meetings in your calendar.</p>
   <div class="btns"><a class="btn primary" href="/contact">Book a call</a><a class="btn" href="/dns-checker">Check your email setup</a></div>
@@ -177,7 +185,7 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 </div></section>
 
 <section class="band sheet"><div class="wrap split">
- <div class="stack" style="gap:14px"><span class="label">The problem</span><h2>Referrals are great until they stop.</h2></div>
+ <h2>Referrals are great until they stop.</h2>
  <div class="prose">
   <p>In Extensiv's 2023 benchmark of 3PL warehouses, referrals were the top source of new customers, named by 78% of operators. In Inbound Logistics' 2025 survey, 46% of 3PLs still named finding and keeping customers as a challenge.</p>
   <p>Referrals can't be scheduled. When an anchor client brings fulfilment in-house, the space has to be filled and there is no channel to turn up. Outbound is that channel.</p>
@@ -186,17 +194,17 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 </div></section>
 
 <section class="band"><div class="wrap stack" style="gap:36px">
- <div class="stack" style="gap:14px"><span class="label">Who I go after for you</span><h2>Shippers at the moment they need you.</h2></div>
+ <h2>Shippers at the moment they need you.</h2>
  <div class="signals">
-  <div class="signal"><span class="label">Reviews</span><h3>Brands with dispatch complaints</h3><p>Online sellers whose recent reviews mention late or missing orders. Their current setup is failing them in public.</p></div>
-  <div class="signal"><span class="label">Hiring</span><h3>Brands hiring warehouse staff</h3><p>A growing brand posting for packers and pickers is about to outgrow its own unit. That is the moment to offer fulfilment.</p></div>
-  <div class="signal"><span class="label">Space</span><h3>Brands whose lease is ending</h3><p>A unit lease coming to an end is the natural point to ask whether they should run a warehouse at all.</p></div>
-  <div class="signal"><span class="label">Expansion</span><h3>Brands entering your market</h3><p>Overseas brands launching in the UK, US or Canada need someone on the ground before they shortlist.</p></div>
+  <div class="signal"><h3>Brands with dispatch complaints</h3><p>Online sellers whose recent reviews mention late or missing orders. Their current setup is failing them in public.</p></div>
+  <div class="signal"><h3>Brands hiring warehouse staff</h3><p>A growing brand posting for packers and pickers is about to outgrow its own unit. That is the moment to offer fulfilment.</p></div>
+  <div class="signal"><h3>Brands whose lease is ending</h3><p>A unit lease coming to an end is the natural point to ask whether they should run a warehouse at all.</p></div>
+  <div class="signal"><h3>Brands entering your market</h3><p>Overseas brands launching in the UK, US or Canada need someone on the ground before they shortlist.</p></div>
  </div>
 </div></section>
 
 <section class="band sheet"><div class="wrap split">
- <div class="stack" style="gap:14px"><span class="label">What's included</span><h2>Everything, end to end.</h2></div>
+ <h2>Everything, end to end.</h2>
  <div class="prose">
   <h3>Sending infrastructure</h3>
   <p>Separate domains so your main domain is never at risk, Google and Microsoft inboxes, SPF, DKIM and DMARC, and a full warm-up before anything goes out. Warm-up keeps running in the background for as long as the campaign does.</p>
@@ -214,12 +222,11 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 </div></section>
 
 <section class="band"><div class="wrap stack" style="gap:28px">
- <div class="stack" style="gap:14px"><span class="label">Questions</span><h2>Before you ask.</h2></div>
+ <h2>Before you ask.</h2>
  <div class="faq"><details><summary>Have you run this for a 3PL before?</summary><p>Not yet. The outbound method was built for an industrial real estate consultancy, where it doubled inbound leads and meetings in the first month. I know the buyer's side well: I have run in-house fulfilment for a D2C brand. The first engagement is a short pilot for that reason.</p></details><details><summary>Will this affect our main email domain?</summary><p>No. I send from separate domains that redirect to your website. If anything goes wrong with deliverability, your day-to-day email is untouched.</p></details><details><summary>How soon do meetings start?</summary><p>New sending domains need four to six weeks of warm-up. Targeting and copy are built in that time, so the first emails go out as soon as the domains are ready.</p></details><details><summary>Is cold email legal in the UK?</summary><p>Under PECR, you can email business addresses at limited companies about relevant services, as long as you identify yourself and offer an easy opt-out. Sole traders and partnerships need consent, so I leave them out. Every email includes an opt-out, and opt-outs are honoured across all domains.</p></details><details><summary>Do we need to sign a long contract?</summary><p>No. It starts with a short fixed-scope pilot so you can judge the results, then moves to a monthly arrangement if it's working.</p></details><details><summary>Do you work with freight forwarders too?</summary><p>Yes. The signals are different (new trade lanes, import volumes, hiring in procurement) but the method is the same.</p></details></div>
 </div></section>
 
 <section class="band cta"><div class="wrap">
-<span class="label" style="color:var(--hivis)">Next step</span>
 <h2>Twenty minutes. I bring the research.</h2>
 <p class="lede">Before the call I look up your market: the lease events and other signals near you, and how your own email is set up. The conversation starts with that.</p>
 <div class="btns"><a class="btn primary" href="/contact">Book a call</a><a class="btn" href="/dns-checker">Check your email setup</a></div>

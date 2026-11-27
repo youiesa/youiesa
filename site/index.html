@@ -14,9 +14,9 @@
 /* Layout: one 1120px column, full-width bands, each band carries its own gutter.
    Look: warehouse paperwork. Cool paper, ink, one hi-vis amber used sparingly. */
 :root{
-  --paper:#EDEFEC; --sheet:#F7F8F6; --ink:#13171C; --ink-2:#3C4550; --muted:#66707A;
+  --paper:#EDEFEC; --sheet:#F7F8F6; --ink:#13171C; --ink-2:#3C4550; --muted:#606A74;
   --rule:#CBD1CD; --hivis:#F2B300; --on-hivis:#1A1400;
-  --ok:#1E7A5A; --warn:#A86A00; --bad:#B3361F; --mark:#FFE58A;
+  --ok:#1E7A5A; --warn:#936000; --bad:#B3361F; --mark:#FFE58A;
   --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
   --f-body:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -162,6 +162,14 @@ footer nav{display:flex;gap:8px 20px;flex-wrap:wrap}
 .textlink{font-weight:600}
 code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px solid var(--rule);padding:0 4px}
 .nav{gap:6px 18px}
+
+/* Impeccable pass, Nov 2026 */
+h1{font-size:clamp(34px,5vw,58px)}
+p,li,summary{text-wrap:pretty}
+.prose{max-width:62ch}
+input::placeholder{color:var(--muted);opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero h1 em{background:none;text-decoration:underline;text-decoration-color:var(--hivis);text-decoration-thickness:.12em;text-underline-offset:.14em;text-decoration-skip-ink:none}}
+:root[data-theme="dark"] .hero h1 em{background:none;text-decoration:underline;text-decoration-color:var(--hivis);text-decoration-thickness:.12em;text-underline-offset:.14em;text-decoration-skip-ink:none}
 </style>
 </head>
 <body>
@@ -169,7 +177,7 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 <main>
 <section class="hero"><div class="wrap">
  <div class="copy">
-  <span class="label">Operator, not agency · London, UK</span>
+  
   <h1>Built first in a real business. Then built <em>in yours.</em></h1>
   <p class="lede">I'm an operator. I only sell two things, and I ran both inside working businesses before offering them to anyone: cold email that fills a pipeline, and automation that takes the admin out of operations.</p>
   <div class="lanes">
@@ -189,7 +197,7 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 </div></section>
 
 <section class="band sheet"><div class="wrap stack" style="gap:36px">
- <div class="stack" style="gap:14px"><span class="label">Two lines of work</span><h2>Both already proven on someone's real numbers.</h2></div>
+ <h2>Both already proven on someone's real numbers.</h2>
  <div class="offers">
   <article class="offer">
    <span class="label">For property agents, fit-out contractors and 3PLs</span>
@@ -208,7 +216,7 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
  </div>
 </div></section>
 <section class="band"><div class="wrap stack" style="gap:40px">
- <div class="stack" style="gap:14px"><span class="label">Results</span><h2>Numbers from work I've done.</h2></div>
+ <h2>Numbers from work I've done.</h2>
  <div class="proof">
   <div class="stat"><span class="n">2×</span><p>leads and meetings in the first month of outbound for an industrial real estate consultancy.</p></div>
   <div class="stat"><span class="n">6%</span><p>reply rate on that campaign, sending about 1,000 emails a day from 72 inboxes, with a 0.4% bounce rate.</p></div>
@@ -217,7 +225,7 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 </div></section>
 
 <section class="band sheet"><div class="wrap split">
- <div class="stack" style="gap:14px"><span class="label">Operator, not agency</span><h2>One operator. No hand-offs.</h2></div>
+ <h2>One operator. No hand-offs.</h2>
  <div class="prose">
   <p>I have run day-to-day operations for an established UK direct-to-consumer brand with its own production and fulfilment. I have shipped orders at 4pm on a Friday, so the systems I sell were tested on real orders, real customers and a real margin first.</p>
   <p>The outbound side came the same way. I built it to fill the pipeline for an industrial real estate consultancy, working from old lease records to find businesses whose leases were about to end.</p>
@@ -227,7 +235,7 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 </div></section>
 
 <section class="band"><div class="wrap stack" style="gap:36px">
- <div class="stack" style="gap:14px"><span class="label">How an engagement runs</span><h2>From first call to first meeting.</h2></div>
+ <h2>From first call to first meeting.</h2>
  <ol class="steps">
   <li><h3>Diagnose</h3><p>I check the signals in your market and your email setup before the first call. Then we agree one target and one number to move.</p></li>
   <li><h3>Build</h3><p>Sending domains, inboxes, signal lists and copy, all in accounts you own.</p></li>
@@ -237,7 +245,6 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 </div></section>
 
 <section class="band cta"><div class="wrap">
-<span class="label" style="color:var(--hivis)">Next step</span>
 <h2>Twenty minutes. I bring the research.</h2>
 <p class="lede">Before the call I look up your market: the lease events and other signals near you, and how your own email is set up. The conversation starts with that.</p>
 <div class="btns"><a class="btn primary" href="/contact">Book a call</a><a class="btn" href="/dns-checker">Check your email setup</a></div>

@@ -14,9 +14,9 @@
 /* Layout: one 1120px column, full-width bands, each band carries its own gutter.
    Look: warehouse paperwork. Cool paper, ink, one hi-vis amber used sparingly. */
 :root{
-  --paper:#EDEFEC; --sheet:#F7F8F6; --ink:#13171C; --ink-2:#3C4550; --muted:#66707A;
+  --paper:#EDEFEC; --sheet:#F7F8F6; --ink:#13171C; --ink-2:#3C4550; --muted:#606A74;
   --rule:#CBD1CD; --hivis:#F2B300; --on-hivis:#1A1400;
-  --ok:#1E7A5A; --warn:#A86A00; --bad:#B3361F; --mark:#FFE58A;
+  --ok:#1E7A5A; --warn:#936000; --bad:#B3361F; --mark:#FFE58A;
   --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
   --f-body:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -162,6 +162,14 @@ footer nav{display:flex;gap:8px 20px;flex-wrap:wrap}
 .textlink{font-weight:600}
 code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px solid var(--rule);padding:0 4px}
 .nav{gap:6px 18px}
+
+/* Impeccable pass, Nov 2026 */
+h1{font-size:clamp(34px,5vw,58px)}
+p,li,summary{text-wrap:pretty}
+.prose{max-width:62ch}
+input::placeholder{color:var(--muted);opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero h1 em{background:none;text-decoration:underline;text-decoration-color:var(--hivis);text-decoration-thickness:.12em;text-underline-offset:.14em;text-decoration-skip-ink:none}}
+:root[data-theme="dark"] .hero h1 em{background:none;text-decoration:underline;text-decoration-color:var(--hivis);text-decoration-thickness:.12em;text-underline-offset:.14em;text-decoration-skip-ink:none}
 </style>
 </head>
 <body>
@@ -169,7 +177,7 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 <main>
 <section class="hero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
  <div class="copy">
-  <span class="label">Cold email · For office fit-out and refurbishment contractors</span>
+  
   <h1>Cold email for fit-out contractors: be known before there is <em>a shortlist.</em></h1>
   <p class="lede">I find companies with a lease ending or a new lease signed, and start the conversation about their space months before a tender goes out.</p>
   <div class="btns"><a class="btn primary" href="/contact">Book a call</a><a class="btn" href="/dns-checker">Check your email setup</a></div>
@@ -177,7 +185,7 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 </div></section>
 
 <section class="band sheet"><div class="wrap split">
- <div class="stack" style="gap:14px"><span class="label">The opening</span><h2>By the time it's a tender, you're one of five.</h2></div>
+ <h2>By the time it's a tender, you're one of five.</h2>
  <div class="prose">
   <p>In Knight Frank's 2025 research on the London office market, nearly 80% of occupiers left their space at lease expiry. Every one of those moves needs a fit-out, and the lease date is on record long before a project manager is appointed.</p>
   <p>Glenigan, which tracks UK construction projects, ranks office fit-out among the strongest sources of contractor work this year. The work is there. What matters is who the occupier already knows when the brief is written.</p>
@@ -186,12 +194,12 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 </div></section>
 
 <section class="band"><div class="wrap stack" style="gap:36px">
- <div class="stack" style="gap:14px"><span class="label">Who I go after for you</span><h2>Companies about to change their space.</h2></div>
+ <h2>Companies about to change their space.</h2>
  <div class="signals">
-  <div class="signal"><span class="label">Lease</span><h3>Lease ending in 12 to 18 months</h3><p>Stay and refurbish, or move and fit out. Either answer is a project, and the date is fixed.</p></div>
-  <div class="signal"><span class="label">Lease</span><h3>New lease just signed</h3><p>A company that has taken new space needs it designed and built before the old lease ends.</p></div>
-  <div class="signal"><span class="label">Growth</span><h3>Headcount without space</h3><p>Hiring fast into the same floor area. The office will be reworked or replaced within the year.</p></div>
-  <div class="signal"><span class="label">Landlords</span><h3>Space coming back</h3><p>Owners with a tenant leaving, who need the floor refurbished before it can be let again.</p></div>
+  <div class="signal"><h3>Lease ending in 12 to 18 months</h3><p>Stay and refurbish, or move and fit out. Either answer is a project, and the date is fixed.</p></div>
+  <div class="signal"><h3>New lease just signed</h3><p>A company that has taken new space needs it designed and built before the old lease ends.</p></div>
+  <div class="signal"><h3>Headcount without space</h3><p>Hiring fast into the same floor area. The office will be reworked or replaced within the year.</p></div>
+  <div class="signal"><h3>Space coming back</h3><p>Owners with a tenant leaving, who need the floor refurbished before it can be let again.</p></div>
  </div>
 </div></section>
 
@@ -206,7 +214,7 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 </div></section>
 
 <section class="band"><div class="wrap split">
- <div class="stack" style="gap:14px"><span class="label">What's included</span><h2>Everything, end to end.</h2></div>
+ <h2>Everything, end to end.</h2>
  <div class="prose">
   <h3>Signal list</h3>
   <p>Lease events and growth signals for your region and project size, refreshed every month.</p>
@@ -222,12 +230,11 @@ code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px
 </div></section>
 
 <section class="band sheet"><div class="wrap stack" style="gap:28px">
- <div class="stack" style="gap:14px"><span class="label">Questions</span><h2>Before you ask.</h2></div>
+ <h2>Before you ask.</h2>
  <div class="faq"><details><summary>Have you run this for a fit-out contractor before?</summary><p>Not yet. The lease-event method was built for an industrial real estate consultancy, where it doubled inbound leads and meetings in the first month. The signal is the same; the seller is different. That is why the first engagement is a short pilot.</p></details><details><summary>Where does the data come from?</summary><p>Public and licensed property records, such as HM Land Registry lease data in England and Wales, plus job ads and company announcements. Contact details come from licensed business-contact providers and are verified before anything is sent.</p></details><details><summary>Who do the emails go to?</summary><p>The person who owns the move: usually the managing director, finance director, operations lead or office manager, depending on the size of the company.</p></details><details><summary>Will this affect our main email domain?</summary><p>No. I send from separate domains that redirect to your website, so your day-to-day email is untouched.</p></details><details><summary>Is cold email legal in the UK?</summary><p>Under PECR, you can email business addresses at limited companies about relevant services, as long as you identify yourself and offer an easy opt-out. Sole traders and partnerships need consent, so I leave them out.</p></details><details><summary>Do you work with our competitors?</summary><p>Not in your region. I take one fit-out contractor per region.</p></details></div>
 </div></section>
 
 <section class="band cta"><div class="wrap">
-<span class="label" style="color:var(--hivis)">Next step</span>
 <h2>Twenty minutes. I bring the research.</h2>
 <p class="lede">Before the call I look up your market: the lease events and other signals near you, and how your own email is set up. The conversation starts with that.</p>
 <div class="btns"><a class="btn primary" href="/contact">Book a call</a><a class="btn" href="/dns-checker">Check your email setup</a></div>
