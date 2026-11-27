@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>E-commerce & Operations Automation | Versool</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Operations automation for e-commerce brands, 3PLs and property firms: order routing, courier selection, CRM follow-up, AI reply drafts and daily profit.">
+<link rel="canonical" href="https://versool.com/automation">
+<meta property="og:title" content="E-commerce & Operations Automation | Versool"><meta property="og:description" content="Operations automation for e-commerce brands, 3PLs and property firms: order routing, courier selection, CRM follow-up, AI reply drafts and daily profit."><meta property="og:url" content="https://versool.com/automation"><meta property="og:type" content="website"><meta property="og:image" content="https://versool.com/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%2313171C%27/%3E%3Crect x=%279%27 y=%279%27 width=%2714%27 height=%2714%27 fill=%27%23F2B300%27/%3E%3C/svg%3E"><meta name="theme-color" content="#13171C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Versool", "url": "https://versool.com", "email": "hello@versool.com", "telephone": "+447496381595", "areaServed": ["GB", "US", "CA"], "description": "Signal-based cold email for commercial property agents, fit-out contractors and 3PLs, and operations automation. Built and run by one operator.", "founder": {"@type": "Person", "name": "Yousif Sheikh Ali", "jobTitle": "Founder"}, "address": {"@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB"}}, {"@context": "https://schema.org", "@type": "Service", "name": "Operations automation", "description": "Operations automation for e-commerce brands, 3PLs and property firms: order routing, courier selection, CRM follow-up, AI reply drafts and daily profit.", "provider": {"@type": "Organization", "name": "Versool", "url": "https://versool.com"}, "audience": {"@type": "BusinessAudience", "name": "E-commerce brands, 3PLs and property firms"}, "areaServed": ["GB", "US", "CA"]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will AI send emails to our customers on its own?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you want it to. By default, AI drafts and a person approves. Full automation is switched on only for low-risk messages you've signed off."}}, {"@type": "Question", "name": "Do we need to change software?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. I build around your current stack and only suggest a change when it saves more than it costs."}}, {"@type": "Question", "name": "What if something breaks?", "acceptedAnswer": {"@type": "Answer", "text": "Every workflow logs what it did and alerts someone when it fails. On a maintenance plan, I fix it. Without one, the documentation shows your team where to look."}}, {"@type": "Question", "name": "Who is this for?", "acceptedAnswer": {"@type": "Answer", "text": "E-commerce brands, 3PLs and property firms with a small team doing repetitive admin by hand. If one person spends hours a day copying data between systems, that is the work I remove."}}]}]</script>
+<style>
+/* Layout: one 1120px column, full-width bands, each band carries its own gutter.
+   Look: warehouse paperwork. Cool paper, ink, one hi-vis amber used sparingly. */
+:root{
+  --paper:#EDEFEC; --sheet:#F7F8F6; --ink:#13171C; --ink-2:#3C4550; --muted:#66707A;
+  --rule:#CBD1CD; --hivis:#F2B300; --on-hivis:#1A1400;
+  --ok:#1E7A5A; --warn:#A86A00; --bad:#B3361F; --mark:#FFE58A;
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0F1215; --sheet:#161A1F; --ink:#E7EAE6; --ink-2:#B4BCC3; --muted:#8C959E;
+  --rule:#2B323A; --hivis:#F5BA1E; --on-hivis:#1A1400;
+  --ok:#4FC392; --warn:#E3A93A; --bad:#F07A62; --mark:#5A4A0C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0F1215; --sheet:#161A1F; --ink:#E7EAE6; --ink-2:#B4BCC3; --muted:#8C959E;
+  --rule:#2B323A; --hivis:#F5BA1E; --on-hivis:#1A1400;
+  --ok:#4FC392; --warn:#E3A93A; --bad:#F07A62; --mark:#5A4A0C; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--f-body)}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-color:var(--hivis)}
+:focus-visible{outline:3px solid var(--hivis);outline-offset:2px}
+img{max-width:100%}
+.wrap{max-width:1120px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(56px,8vw,104px);border-top:1px solid var(--rule)}
+.band.sheet{background:var(--sheet)}
+h1,h2,h3{font-family:var(--f-display);font-stretch:118%;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,76px);font-weight:820}
+h2{font-size:clamp(28px,3.8vw,44px);font-weight:780}
+h3{font-size:21px;font-weight:720;font-stretch:108%}
+p{margin:0}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--ink-2);max-width:60ch}
+.prose{max-width:66ch;display:grid;gap:16px;color:var(--ink-2)}
+.prose h2{color:var(--ink);margin-top:20px}
+.prose h3{color:var(--ink);margin-top:8px}
+.prose ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.label{font:500 12px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stack{display:grid;gap:20px}
+mark.v{background:var(--mark);color:var(--ink);padding:0 4px;border-radius:2px;font-family:var(--f-mono);font-size:.82em}
+
+/* header */
+.top{border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-block:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 24px/1 var(--f-display);font-stretch:125%;letter-spacing:-.02em}
+.brand i{width:12px;height:12px;background:var(--hivis);display:block}
+.nav{display:flex;gap:6px 22px;flex-wrap:wrap;font-size:15px}
+.nav a{text-decoration:none;color:var(--ink-2)}
+.nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--hivis);text-decoration-thickness:2px}
+
+/* buttons */
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;font:600 16px/1 var(--f-body);text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.primary{background:var(--hivis);border-color:var(--hivis);color:var(--on-hivis)}
+.btn:hover{transform:translateY(-1px)}
+@media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+
+/* hero */
+.hero{padding-block:clamp(48px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
+.hero .copy{display:grid;gap:26px;min-width:0}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--hivis) 62%,var(--hivis) 92%,transparent 92%)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* signal ticket: a printed slip, not a card */
+.ticket{background:var(--sheet);border:1px solid var(--rule);font-size:15px;min-width:0}
+.ticket .head{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--ink);color:var(--paper);font:500 12px/1.4 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.ticket .head b{color:var(--hivis);font-weight:500}
+.ticket .row{padding:14px 16px;display:grid;gap:4px;border-bottom:1px dashed var(--rule)}
+.ticket .row:last-of-type{border-bottom:0}
+.ticket .k{font:500 11px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ticket .email{font-family:var(--f-body);color:var(--ink);line-height:1.55}
+.ticket .foot{padding:10px 16px;border-top:1px solid var(--rule);font:400 12px/1.4 var(--f-mono);color:var(--muted)}
+.bars{height:26px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px);opacity:.75;margin:14px 16px 0}
+
+/* two offers */
+.offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--rule);background:var(--sheet)}
+.offer{padding:clamp(24px,3vw,40px);display:grid;gap:16px;align-content:start;min-width:0}
+.offer + .offer{border-left:1px solid var(--rule)}
+.offer ul{margin:0;padding-left:20px;color:var(--ink-2);display:grid;gap:6px}
+@media (max-width:760px){.offers{grid-template-columns:minmax(0,1fr)}.offer + .offer{border-left:0;border-top:1px solid var(--rule)}}
+
+/* signals grid */
+.signals{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.signal{background:var(--paper);padding:24px;display:grid;gap:10px;align-content:start}
+.band.sheet .signal{background:var(--sheet)}
+.signal p{color:var(--ink-2);font-size:16px}
+
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.stat{display:grid;gap:10px;align-content:start;padding-top:18px;border-top:3px solid var(--ink)}
+.stat .n{font:820 clamp(44px,6vw,68px)/1 var(--f-display);font-stretch:112%;font-variant-numeric:tabular-nums}
+.stat p{color:var(--ink-2);font-size:16px}
+@media (max-width:760px){.proof{grid-template-columns:minmax(0,1fr)}}
+
+/* steps: a real sequence, so numbered */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;gap:8px;align-content:start}
+.steps li::before{content:"0" counter(s);font:500 13px/1 var(--f-mono);color:var(--muted);padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.steps p{color:var(--ink-2);font-size:16px}
+@media (max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+
+.cta{background:var(--ink);color:var(--paper);border-top:0}
+.cta .wrap{display:grid;gap:22px;justify-items:start}
+.cta .lede{color:var(--paper);opacity:.8}
+.cta .btn{border-color:var(--paper);color:var(--paper)}
+.cta .btn.primary{border-color:var(--hivis);color:var(--on-hivis)}
+
+/* faq */
+.faq{display:grid;border-top:1px solid var(--rule);max-width:820px}
+.faq details{border-bottom:1px solid var(--rule);padding-block:18px}
+.faq summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-family:var(--f-mono);color:var(--muted)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:10px;color:var(--ink-2);max-width:66ch}
+
+.source{font:400 13px/1.5 var(--f-mono);color:var(--muted)}
+
+/* DNS checker */
+.checker{display:grid;gap:18px;background:var(--sheet);border:1px solid var(--rule);padding:clamp(20px,3vw,32px)}
+.checker form{display:flex;gap:10px;flex-wrap:wrap}
+.checker label{width:100%}
+.checker input{flex:1 1 260px;min-width:0;padding:13px 14px;font:500 17px var(--f-mono);border:1.5px solid var(--ink);background:var(--paper);color:var(--ink)}
+.result-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.checks{display:grid;border-top:1px solid var(--rule)}
+.check{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 20px;padding-block:16px;border-bottom:1px solid var(--rule)}
+.check h3{font-size:18px}
+.check .body{display:grid;gap:6px;min-width:0}
+.check .body p{color:var(--ink-2);font-size:16px}
+.rec{font:400 13px/1.5 var(--f-mono);background:var(--paper);border:1px solid var(--rule);padding:8px 10px;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+.chip{display:inline-block;justify-self:start;font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:6px 8px;border:1.5px solid currentColor}
+.chip.ok{color:var(--ok)}.chip.warn{color:var(--warn)}.chip.bad{color:var(--bad)}
+@media (max-width:560px){.check{grid-template-columns:minmax(0,1fr)}}
+.err{color:var(--bad);font-weight:500}
+
+footer{border-top:1px solid var(--rule);padding-block:40px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+footer nav{display:flex;gap:8px 20px;flex-wrap:wrap}
+
+/* additions, Nov 2026 */
+@media (min-width:761px){.offers.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lanes{display:grid;gap:10px}
+.lanes .btns .btn{padding:11px 16px;font-size:15px}
+.textlink{font-weight:600}
+code{font-family:var(--f-mono);font-size:.9em;background:var(--sheet);border:1px solid var(--rule);padding:0 4px}
+.nav{gap:6px 18px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/" aria-label="Versool home"><i aria-hidden="true"></i>versool</a><nav class="nav" aria-label="Main"><a href="/outbound">Outbound</a><a href="/automation" aria-current="page">Automation</a><a href="/about">About</a><a href="/contact">Contact</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+ <div class="copy">
+  <span class="label">Operations automation · For e-commerce brands, 3PLs and property firms</span>
+  <h1>E-commerce and operations automation I ran in my own business <em>first.</em></h1>
+  <p class="lede">I'm an operator. Every system here moved real orders and real leads for a business I ran or worked inside before I offered it to anyone. I build the same thing in yours: no retyping, no chasing, replies drafted before you open the inbox.</p>
+  <div class="btns"><a class="btn primary" href="/contact">Book a call</a></div>
+ </div>
+</div></section>
+
+<section class="band sheet"><div class="wrap stack" style="gap:36px">
+ <div class="stack" style="gap:14px"><span class="label">What I automate</span><h2>Built and run in a real business first.</h2></div>
+ <div class="signals">
+  <div class="signal"><span class="label">Orders</span><h3>Order routing</h3><p>New orders sorted by product, sent to the right production or fulfilment queue, with files and notes attached. No spreadsheet in the middle.</p></div>
+  <div class="signal"><span class="label">Shipping</span><h3>Courier selection</h3><p>Each order matched to a service by size, weight and destination, with exceptions flagged before they become late parcels.</p></div>
+  <div class="signal"><span class="label">Customer service</span><h3>AI reply drafts</h3><p>Incoming emails sorted by intent, with a draft reply written in your team's tone and order details already looked up. A person approves and sends.</p></div>
+  <div class="signal"><span class="label">Finance</span><h3>Daily profit view</h3><p>Sales in, ad spend and costs out, one number every morning. No waiting for month-end to find out a campaign lost money.</p></div>
+  <div class="signal"><span class="label">Sales</span><h3>CRM and follow-up</h3><p>Leads routed to the right person, followed up on a schedule, with pipeline stages fed back to your ad platforms so they learn which leads close.</p></div>
+  <div class="signal"><span class="label">Reviews</span><h3>Review monitoring</h3><p>New reviews read and tagged as they arrive. Problems with dispatch or quality reach the right person the same day.</p></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap split">
+ <div class="stat"><span class="n">4 hrs</span><p>a day, at most, handed back to one ops person by the order pipeline I built for a UK D2C brand.</p></div>
+ <div class="prose">
+  <h2>Tools you already pay for.</h2>
+  <p>Most of the work connects systems you have: Shopify, Make, Monday, Klaviyo, HubSpot, your courier platform and your inbox. Where AI helps, I add it at the step that needs judgement, and keep a person in the loop wherever a mistake would reach a customer.</p>
+  <p>Everything is built in your accounts and documented, so you own it and can change it. If you'd rather not maintain it, I can.</p>
+ </div>
+</div></section>
+
+<section class="band sheet"><div class="wrap stack" style="gap:36px">
+ <div class="stack" style="gap:14px"><span class="label">How a build runs</span><h2>Small first, then the rest.</h2></div>
+ <ol class="steps">
+  <li><h3>Map</h3><p>I sit with whoever does the work and write down every step, including the ones nobody mentions.</p></li>
+  <li><h3>Pick one</h3><p>Start with the process that costs the most hours, so the first build pays for itself.</p></li>
+  <li><h3>Build and test</h3><p>Built alongside your current process, then switched over once it matches on real orders.</p></li>
+  <li><h3>Hand over</h3><p>Documentation, a walkthrough for your team, and optional monthly maintenance.</p></li>
+ </ol>
+</div></section>
+
+<section class="band"><div class="wrap stack" style="gap:28px">
+ <div class="stack" style="gap:14px"><span class="label">Questions</span><h2>Before you ask.</h2></div>
+ <div class="faq"><details><summary>Will AI send emails to our customers on its own?</summary><p>Only if you want it to. By default, AI drafts and a person approves. Full automation is switched on only for low-risk messages you've signed off.</p></details><details><summary>Do we need to change software?</summary><p>Usually not. I build around your current stack and only suggest a change when it saves more than it costs.</p></details><details><summary>What if something breaks?</summary><p>Every workflow logs what it did and alerts someone when it fails. On a maintenance plan, I fix it. Without one, the documentation shows your team where to look.</p></details><details><summary>Who is this for?</summary><p>E-commerce brands, 3PLs and property firms with a small team doing repetitive admin by hand. If one person spends hours a day copying data between systems, that is the work I remove.</p></details></div>
+</div></section>
+
+<section class="band cta"><div class="wrap">
+<span class="label" style="color:var(--hivis)">Next step</span>
+<h2>Twenty minutes. I bring the research.</h2>
+<p class="lede">Before the call I look up your market: the lease events and other signals near you, and how your own email is set up. The conversation starts with that.</p>
+<div class="btns"><a class="btn primary" href="/contact">Book a call</a><a class="btn" href="/dns-checker">Check your email setup</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="stack" style="gap:6px">
+<span class="brand" style="font-size:18px"><i aria-hidden="true"></i>versool</span>
+<span>Signal-based outbound and operations automation, built by an operator. London, UK.</span>
+<span><a href="mailto:hello@versool.com">hello@versool.com</a> · <a href="tel:+447496381595">07496 381595</a></span></div>
+<nav aria-label="Footer"><a href="/outbound">Outbound</a><a href="/property">Property agents</a><a href="/fit-out">Fit-out</a><a href="/3pl">3PLs</a><a href="/automation">Automation</a>
+<a href="/dns-checker">Email checker</a><a href="/about">About</a><a href="/privacy">Privacy</a></nav></div></footer>
+
+</body>
+</html>
